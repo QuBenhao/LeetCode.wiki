@@ -230,25 +230,55 @@ int main() {
 
 ## 变量定义与生存周期
 
+- 技巧：区分栈（自动销毁）、堆（手动管理）、静态区（程序生命周期）变量的生存周期。
+
+- 常考点：static局部变量（只初始化一次，函数调用间保持值）。
+
 ## 内存对齐
 
+- 技巧：记住对齐规则（如#pragma pack），解释为什么需要对齐（性能优化）。
+
+- 示例：struct大小计算时注意成员排列顺序。
+
 ## 智能指针简介与使用
+
+- 核心：掌握unique_ptr（独占所有权）、shared_ptr（引用计数）、weak_ptr（解决循环引用）。
+
+- 必答点：make_shared vs 直接new（更高效，单次内存分配）。
 
 ## 智能指针的创建
 
 ## 编译与链接
 
+- 技巧：分阶段解释（预处理→编译→汇编→链接），.h和.cpp的作用。
+
+- 常考题：undefined reference错误原因（链接阶段找不到定义）。
+
 ## 大端与小端
 
+- 速记：大端——高位字节在前（网络序）；小端——低位字节在前（x86）。
+
+- 面试题：如何用代码判断系统字节序（联合体或指针强转）。
+
 ## 内存泄漏
+
+- 关键点：new/delete成对使用，优先用智能指针。
+
+- 检测工具：Valgrind、ASan（AddressSanitizer）。
 
 ## 内存泄露检测与预防
 
 ## include ""和<>的区别
 
+- 技巧：""先查当前目录，再查系统路径；<>直接查系统路径。
+
 # C++ 语言对比
 
 ## C 和 C++ 的对比
+
+- 核心差异：C++支持OOP、模板、异常、RAII。
+
+- 必答：C++的struct可包含函数，默认访问权限为public。
 
 ## Java 和 C++ 的对比
 
@@ -258,13 +288,26 @@ int main() {
 
 ## Rust 和 C++ 的对比
 
-## C++ 11 新特性
+## C++ 11, C++ 14, C++ 17 新特性
 
-## C++ 14, C++ 17 新特性
+高频考点：
+
+- auto/decltype（类型推导）
+
+- 移动语义（std::move）、右值引用
+
+- lambda表达式
+
+- nullptr（替代NULL）
+
+- 智能指针（shared_ptr等）
+
 
 # C++ 关键字与关键库函数
 
 ## sizeof 和 strlen 的区别
+
+sizeof vs strlen：sizeof算容量（含\0），strlen算长度（不含\0）。
 
 ## lambda 表达式的应用
 
@@ -275,6 +318,8 @@ int main() {
 ## const 作用及用法
 
 ## define 和 const 的区别
+
+const vs #define：const有类型检查、作用域；#define文本替换。
 
 ## define 和 typedef 的区别
 
@@ -289,6 +334,8 @@ int main() {
 ## new 的作用
 
 ## new 和 malloc 的区别
+
+new vs malloc：new调构造函数，malloc仅分配内存。
 
 ## delete 与 free 的区别
 
@@ -327,6 +374,10 @@ int main() {
 ## 虚函数和纯虚函数详解
 
 ## 虚函数和纯虚函数的区别
+
+核心机制：虚函数表（vtable），动态绑定（运行时决定调用）。
+
+纯虚函数：定义接口（=0），含纯虚函数的类是抽象类。
 
 ## 虚函数的实现机制
 
@@ -384,6 +435,10 @@ int main() {
 
 ## 指针和引用的区别
 
+指针可重指向，引用是别名（必须初始化）。
+
+常量指针（const int*） vs 指针常量（int* const）。
+
 ## 常量指针和指针常量的区别
 
 ## 函数指针的定义
@@ -426,6 +481,21 @@ int main() {
 
 ## 单例模式及其实现
 
+```cpp
+class Singleton {
+private:
+    static Singleton* instance;
+    Singleton() {}
+public:
+    static Singleton* getInstance() {
+        if (!instance) instance = new Singleton();
+        return instance;
+    }
+};
+```
+
 ## 工厂模式及其实现
+
+封装对象创建逻辑，解耦调用代码与具体类。
 
 ## 观察者模式及其实现
